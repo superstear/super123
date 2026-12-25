@@ -15,6 +15,8 @@ XUI_WEB_BASE_PATH="${XUI_WEB_BASE_PATH:-panel}"
 XRAY_PORT="${XRAY_PORT:-10085}"
 VLESS_UUID="${VLESS_UUID:-$(cat /proc/sys/kernel/random/uuid)}"
 VLESS_WS_PATH="${VLESS_WS_PATH:-ws}"
+VLESS_TRANSPORT="${VLESS_TRANSPORT:-ws}"
+VLESS_XHTTP_MODE="${VLESS_XHTTP_MODE:-packet-up}"
 NODE_NAME="${NODE_NAME:-railway-node}"
 PUBLIC_HOST="${PUBLIC_HOST:-${RAILWAY_PUBLIC_DOMAIN:-}}"
 COOKIE_FILE="/tmp/.xui-cookie"
@@ -113,9 +115,40 @@ do_poststart() {
         {clients:[{id:$uuid,flow:"",email:"railway-user",limitIp:0,totalGB:0,
                    expiryTime:0,enable:true,tgId:0,subId:"railway",reset:0}],
          decryption:"none",fallbacks:[]}')"
-    stream="$(jq -cn --arg path "/${VLESS_WS_PATH}" '
-        {network:"ws",security:"none",externalProxy:[],
-         wsSettings:{acceptProxyProtocol:false,path:$path,headers:{}}}')"
+   case "${VLESS_TRANSPORT}" in
+    ws)
+        stream="$(jq -cn --arg path "/${VLESS_WS_PATH}" '
+            {
+                network:"ws",
+                security:"none",
+                externalProxy:[],
+                wsSettings:{
+                    acceptProxyProtocol:false,
+                    path:$path,
+                    headers:{}
+                }
+            }')"
+        ;;
+    xhttp)
+        stream="$(jq -cn \
+            --arg path "/${VLESS_WS_PATH}" \
+            --arg mode "${VLESS_XHTTP_MODE}" '
+            {
+                network:"xhttp",
+                security:"none",
+                externalProxy:[],
+                xhttpSettings:{
+                    host:"",
+                    path:$path,
+                    mode:$mode
+                }
+            }')"
+        ;;
+    *)
+        echo "ERROR: Unsupported transport: ${VLESS_TRANSPORT}"
+        return 1
+        ;;
+esac
     inbound="$(jq -cn --argjson port "${XRAY_PORT}" \
                     --arg settings "${settings}" \
                     --arg stream "${stream}" \
