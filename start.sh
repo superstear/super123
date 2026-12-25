@@ -29,6 +29,7 @@ echo "[start] node        : ${NODE_NAME}"
 echo "[start] public host : ${PUBLIC_HOST:-<未设置, 部署后请回填 PUBLIC_HOST>}"
 echo "[start] transport: ${VLESS_TRANSPORT}"
 echo "[start] path: /${VLESS_WS_PATH}"
+echo "[start] panel url : https://${PUBLIC_HOST}/${XUI_WEB_BASE_PATH}/"
 echo "[start] panel login : ${XUI_USERNAME} / ${XUI_PASSWORD}"
 echo "[start] vless uuid  : ${VLESS_UUID}   ws path: /${VLESS_WS_PATH}"
 
