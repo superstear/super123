@@ -179,8 +179,15 @@ print_share_link() {
         return 0
     fi
     local query link
-    query="type=ws&encryption=none&security=tls&host=${PUBLIC_HOST}&sni=${PUBLIC_HOST}"
-    query+="&path=%2F${VLESS_WS_PATH}&fp=chrome&alpn=http%2F1.1"
+    query="type=${VLESS_TRANSPORT}&encryption=none&security=tls&host=${PUBLIC_HOST}&sni=${PUBLIC_HOST}"
+query+="&path=%2F${VLESS_WS_PATH}&fp=chrome"
+
+if [[ "${VLESS_TRANSPORT}" == "xhttp" ]]; then
+    query+="&mode=${VLESS_XHTTP_MODE}"
+    query+="&alpn=h2%2Chttp%2F1.1"
+else
+    query+="&alpn=http%2F1.1"
+fi
     link="vless://${VLESS_UUID}@${PUBLIC_HOST}:443?${query}#${NODE_NAME}"
     echo "=============================================================="
     echo "[bootstrap] VLESS 分享链接 (直接导入客户端):"
