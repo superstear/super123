@@ -21,7 +21,7 @@ export XUI_WEB_BASE_PATH="${XUI_WEB_BASE_PATH:-$(openssl rand -hex 4)}" # 面板
 export VLESS_UUID="${VLESS_UUID:-$(cat /proc/sys/kernel/random/uuid)}"
 export VLESS_TRANSPORT="${VLESS_TRANSPORT:-ws}"
 export VLESS_XHTTP_MODE="${VLESS_XHTTP_MODE:-packet-up}"
-export VLESS_WS_PATH="${VLESS_PATH:-${VLESS_WS_PATH:-ws}}"
+export VLESS_WS_PATH="${VLESS_WS_PATH:-${VLESS_TRANSPORT}}"
 export NODE_NAME="${NODE_NAME:-railway-node}"                 # 节点名称
 export PUBLIC_HOST="${PUBLIC_HOST:-${RAILWAY_PUBLIC_DOMAIN:-}}" # 对外域名(Railway 自动注入)
 
