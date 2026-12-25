@@ -19,13 +19,16 @@ export XUI_USERNAME="${XUI_USERNAME:-admin}"                  # 面板用户名
 export XUI_PASSWORD="${XUI_PASSWORD:-$(openssl rand -hex 8)}" # 面板密码(默认随机)
 export XUI_WEB_BASE_PATH="${XUI_WEB_BASE_PATH:-$(openssl rand -hex 4)}" # 面板路径
 export VLESS_UUID="${VLESS_UUID:-$(cat /proc/sys/kernel/random/uuid)}"
-export VLESS_WS_PATH="${VLESS_WS_PATH:-ws}"                   # 代理 WS 路径
+export VLESS_TRANSPORT="${VLESS_TRANSPORT:-ws}"
+export VLESS_XHTTP_MODE="${VLESS_XHTTP_MODE:-packet-up}"
+export VLESS_WS_PATH="${VLESS_PATH:-${VLESS_WS_PATH:-ws}}"
 export NODE_NAME="${NODE_NAME:-railway-node}"                 # 节点名称
 export PUBLIC_HOST="${PUBLIC_HOST:-${RAILWAY_PUBLIC_DOMAIN:-}}" # 对外域名(Railway 自动注入)
 
 echo "[start] node        : ${NODE_NAME}"
 echo "[start] public host : ${PUBLIC_HOST:-<未设置, 部署后请回填 PUBLIC_HOST>}"
-echo "[start] panel url   : https://${PUBLIC_HOST}/${XUI_WEB_BASE_PATH}/"
+echo "[start] transport: ${VLESS_TRANSPORT}"
+echo "[start] path: /${VLESS_WS_PATH}"
 echo "[start] panel login : ${XUI_USERNAME} / ${XUI_PASSWORD}"
 echo "[start] vless uuid  : ${VLESS_UUID}   ws path: /${VLESS_WS_PATH}"
 
